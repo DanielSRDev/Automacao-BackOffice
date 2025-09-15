@@ -1,0 +1,38 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'autosms/style.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="header-box">
+    <h1>Seleção de Carteiras</h1>
+    <p>Campanha: {{ campaign_name }}</p>
+  </div>
+  <div class="form-box">
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="excel_filename" value="{{ excel_filename }}">
+      <input type="hidden" name="method"         value="{{ method }}">
+      <input type="hidden" name="campaign_name"  value="{{ campaign_name }}">
+      <input type="hidden" name="cost_center"    value="{{ cost_center }}">
+      <input type="hidden" name="description"    value="{{ description }}">
+      <input type="hidden" name="message"        value="{{ message }}">
+
+      <label for="carteiras">Selecione as Carteiras para envio:</label>
+      <select id="carteiras" name="selected_carteiras" multiple size="{{ unique_carteiras|length }}">
+        {% for c in unique_carteiras %}
+          <option value="{{ c }}">{{ c }}</option>
+        {% endfor %}
+      </select>
+
+      <div class="actions">
+        <button type="submit">Continuar</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+

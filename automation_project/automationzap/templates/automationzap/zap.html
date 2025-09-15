@@ -1,0 +1,38 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}
+  Upload Zap
+{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'automationzap/style.css' %}">
+  <link rel="icon" href="{% static 'images/zapicon.png' %}" type="image/png">
+{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <div class="header-box">
+      <h1>Upload do Arquivo para o Zap</h1>
+    </div>
+    <div class="form-box">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-control">
+          <label for="excel_file">Selecione o arquivo (.xlsm):</label>
+          <input type="file" name="excel_file" id="excel_file" accept=".xlsm,.xlsx" required>
+        </div>
+        <button type="submit">Enviar</button>
+      </form>
+
+    </div>
+
+    {% block footer %}
+    <!-- Rodapé personalizado somente para essa página -->
+      <p>sistema criado 2025@ criador <strong>DSR</strong></p>
+    {% endblock %}
+
+  </div>
+{% endblock %}
+
+

@@ -1,0 +1,13 @@
+# Python/Django
+__pycache__/
+*.pyc
+.env
+venv/
+env/
+*.sqlite3
+/media/
+/staticfiles/
+*.log
+
+# VSCode
+.vscode/

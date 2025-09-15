@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container">
+  <div class="header-box">
+    <h1>Relatório: {{ campaign.name }}</h1>
+    <p>Enviadas: {{ success }} de {{ total }} ({{ failed }} falhas)</p>
+  </div>
+  <div class="form-box">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Telefone</th><th>Mensagem</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ r.phone }}</td>
+          <td>{{ r.message|truncatechars:50 }}</td>
+          <td>{{ r.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

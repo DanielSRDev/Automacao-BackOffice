@@ -1,0 +1,101 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* NÃO redefina body aqui! */
+
+/* Caixa central do upload (dentro do bloco de conteúdo) */
+.upload-container {
+  min-height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.upload-box {
+  background: #222;
+  color: #fff;
+  padding: 36px 38px 38px 38px;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px 0 #0002;
+  text-align: center;
+  min-width: 340px;
+  max-width: 99vw;
+  transition: background 0.2s;
+}
+
+/* Efeito de dragover */
+#drop-area.dragover,
+.upload-box.dragover {
+  background: #00aaff33;
+  border: 2px dashed #00aaff;
+}
+
+/* Label do botão de selecionar arquivos */
+.upload-label {
+  display: inline-block;
+  background: #00aaff;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 8px;
+  margin: 14px auto 10px auto;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.upload-label:hover {
+  background: #0088cc;
+}
+
+/* Preview dos arquivos */
+#fileList {
+  margin-top: 8px;
+  margin-bottom: 14px;
+  color: #c0e5fc;
+  font-size: 0.96rem;
+}
+
+#fileList span {
+  color: orange;
+  font-weight: bold;
+}
+
+/* Botão enviar */
+.btn-upload {
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  padding: 13px 38px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-top: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-upload:hover {
+  background: #00aaff;
+  color: #fff;
+}
+
+/* Responsivo para celular */
+@media (max-width: 600px) {
+  .upload-box {
+    min-width: 94vw;
+    padding: 18px 4vw;
+  }
+}
+
+button.logo {
+    background: transparent !important;
+    border: none;
+    color: #fff;
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 0.5em 1em;
+}

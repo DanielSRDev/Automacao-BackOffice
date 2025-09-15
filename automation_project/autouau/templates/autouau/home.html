@@ -1,0 +1,112 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'autouau/style.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="upload-container">
+    <div class="upload-box" id="drop-area">
+        <form method="post" enctype="multipart/form-data" id="upload-form" action="{% url 'autouau_processar' %}">
+            {% csrf_token %}
+            <h2 style="margin-bottom: 12px;">Processador de Planilhas - Autouau</h2>
+            <div class="form-group" style="margin-bottom: 18px;">
+                <label for="tipo_base" style="color:#fff; font-size:1.08em;">Selecione o tipo de Base:</label>
+                <select id="tipo_base" name="tipo_base" class="base-select" required>
+                    <option value="">Escolha...</option>
+                    <option value="polis" {% if selected_tipo == "polis" %}selected{% endif %}>UAU - Polis</option>
+                    <option value="localiza" {% if selected_tipo == "localiza" %}selected{% endif %}>UAU - Localiza</option>
+                    <option value="Grupo-Real" {% if selected_tipo == "Grupo-Real" %}selected{% endif %}>Grupo-Real</option>
+                </select>
+            </div>
+            <p id="info-arquivos" style="margin-bottom:10px;">
+                <!-- Mensagem alterada via JS -->
+            </p>
+            <input type="file" id="fileElem" name="files" multiple accept=".xlsx" style="display:none" required>
+            <label for="fileElem" id="fileLabel" class="upload-label">Selecionar arquivos</label>
+            <div id="fileList"></div>
+            {% if error %}
+                <div style="color: #ff4d4d; font-weight: bold; margin-bottom:10px;">{{ error }}</div>
+            {% endif %}
+            <button type="submit" class="btn-upload">Processar</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const dropArea = document.getElementById('drop-area');
+    const fileInput = document.getElementById('fileElem');
+    const fileList = document.getElementById('fileList');
+    const fileLabel = document.getElementById('fileLabel');
+    const tipoBase = document.getElementById('tipo_base');
+    const infoArquivos = document.getElementById('info-arquivos');
+
+    // Configurações por tipo
+    const configTipos = {
+        "polis": {
+            info: 'Arraste e solte os <b>3 arquivos</b><br><span style="color:#c0e5fc; font-size:0.98em;">(Base.xlsx, CPF.xlsx, Base_Antiga.xlsx)</span><br>ou clique para selecionar.',
+            n: 3
+        },
+        "localiza": {
+            info: 'Arraste e solte os <b>5 arquivos</b><br><span style="color:#c0e5fc; font-size:0.98em;">(Base.xlsx, Cad_Venda.xlsx, CPF.xlsx, Cad_CPF.xlsx, Base_Antiga.xlsx)</span><br>ou clique para selecionar.',
+            n: 5
+        },
+        "Grupo-Real": {
+            info: 'Arraste e solte os <b>3 arquivos</b><br><span style="color:#c0e5fc; font-size:0.98em;">(Base.xlsx, Parcelas.xlsx, Base_Antiga.xlsx)</span><br>ou clique para selecionar.',
+            n: 3
+        }
+    };
+
+    // Atualiza mensagem e validação conforme o tipo selecionado
+    function updateInfoArquivos() {
+        const tipo = tipoBase.value;
+        if (tipo && configTipos[tipo]) {
+            infoArquivos.innerHTML = configTipos[tipo].info;
+            displayFiles(fileInput.files, configTipos[tipo].n);
+        } else {
+            infoArquivos.innerHTML = 'Selecione o tipo de base para instruções.';
+            fileList.innerHTML = '';
+        }
+    }
+
+    tipoBase.addEventListener('change', updateInfoArquivos);
+
+    // Drag and Drop
+    dropArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropArea.classList.add('dragover');
+    });
+    dropArea.addEventListener('dragleave', (e) => {
+        dropArea.classList.remove('dragover');
+    });
+    dropArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropArea.classList.remove('dragover');
+        fileInput.files = e.dataTransfer.files;
+        updateInfoArquivos();
+    });
+
+    fileLabel.addEventListener('click', function(e) {
+        fileInput.click();
+    });
+    fileInput.addEventListener('change', () => {
+        updateInfoArquivos();
+    });
+
+    function displayFiles(files, requiredN) {
+        fileList.innerHTML = '';
+        if (files.length && requiredN && files.length !== requiredN) {
+            fileList.innerHTML = `<span>Selecione exatamente <b>${requiredN} arquivos</b>!</span>`;
+        }
+        Array.from(files).forEach(file => {
+            let el = document.createElement('div');
+            el.innerText = file.name;
+            fileList.appendChild(el);
+        });
+    }
+
+    // Atualiza ao carregar página (mantém seleção do tipo)
+    updateInfoArquivos();
+</script>
+{% endblock %}

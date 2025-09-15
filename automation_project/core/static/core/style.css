@@ -1,0 +1,100 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+  }
+  
+  .navbar {
+    background-color: #2c3e50;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  
+  .title {
+    font-size: 1.2rem;
+  }
+  
+  .main-content {
+    text-align: center;
+    padding: 60px 20px;
+  }
+  
+  .main-content h1 {
+    font-size: 2rem;
+    color: #2c3e50;
+  }
+  
+  .main-content p {
+    margin: 20px 0;
+    font-size: 1.1rem;
+    color: #333;
+  }
+  
+  .button-group {
+    margin-top: 30px;
+  }
+  
+  .main-button {
+    display: inline-block;
+    background-color: #3498db;
+    color: white;
+    padding: 12px 24px;
+    margin: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s;
+  }
+  
+  .main-button:hover {
+    background-color: #2980b9;
+  }
+  
+
+  
+  /* Opcional: Adiciona um efeito hover para melhor feedback visual */
+  button.logo:hover {
+    opacity: 0.8;
+  }
+
+  .corner-image {
+    position: fixed;   /* Posiciona de forma fixa em relação à janela */
+    bottom: 0;         /* Alinha na parte inferior */
+    left: 0;           /* Alinha à esquerda */
+    width: 150px;      /* Define a largura (ajuste conforme necessário) */
+    z-index: 1000;     /* Garante que fique acima de outros elementos, se necessário */
+  }
+
+  .logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #fff;
+  background: transparent !important; /* Remove o fundo preto */
+  border: none;
+  padding: 0 18px;
+  margin: 0;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none;
+  height: 56px;
+  display: flex;
+  align-items: center;
+}
+
+button.logo {
+    background: transparent !important;
+    border: none;
+    color: #fff;
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 0.5em 1em;
+}
+

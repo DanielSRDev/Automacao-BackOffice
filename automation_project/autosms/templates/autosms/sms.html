@@ -1,0 +1,48 @@
+{# templates/autosms/sms.html #}
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'autosms/style.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="header-box">
+    <h1>Disparo de SMS por Campanha</h1>
+  </div>
+  <div class="form-box">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+
+      <div class="form-control">
+        {{ form.excel_file.label_tag }}  
+        {{ form.excel_file }}
+      </div>
+      <div class="form-control">
+        {{ form.method.label_tag }}
+        {{ form.method }}
+      </div>
+      <div class="form-control">
+        {{ form.campaign_name.label_tag }}
+        {{ form.campaign_name }}
+      </div>
+      <div class="form-control">
+        {{ form.cost_center.label_tag }}
+        {{ form.cost_center }}
+      </div>
+      <div class="form-control">
+        {{ form.description.label_tag }}
+        {{ form.description }}
+      </div>
+      <div class="form-control">
+        {{ form.message.label_tag }}
+        {{ form.message }}
+      </div>
+
+      <button type="submit">Disparar</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

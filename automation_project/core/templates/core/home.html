@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSR - Automações Backoffice</title>
+  <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">DSR</div>
+    <div class="title">Automações Backoffice</div>
+  </nav>
+
+  <main class="main-content">
+    <h1>Bem-vindo ao sistema DSR</h1>
+    <p>Este sistema oferece automações de WhatsApp, envios automáticos e SMS para agilizar processos no setor de backoffice.</p>
+
+    <div class="button-group">
+      <a href="/upload/" class="main-button">Automático</a>
+      <a href="/sms/" class="main-button">SMS</a>
+      <a href="/zap/" class="main-button">WhatsApp</a>
+      <a href="/autouau/" class="main-button">Auto-Base</a>
+    </div>
+  </main>
+
+  <img src="{% static 'images/Robo.png' %}" alt="Imagem Bill" class="corner-image">
+</body>
+</html>
